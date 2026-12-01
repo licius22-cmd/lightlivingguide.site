@@ -1,91 +1,4 @@
-/* ============================================================================
-   app.js — Page behaviors (JellyRock back-redirect advertorial)
-     1. Carry URL query params into on-page links
-     2. Back-button redirect (core behavior)
-     3. Countdown timer (10 min, session-persistent)
-     4. Social-proof purchase popup
-========================================================================== */
-
-/* -- 1. Carry the current query string into every internal link ------------ */
-(function () {
-  function skippable(a) {
-    var h = a.getAttribute("href") || "";
-    return !h || h.startsWith("#") || /^javascript:/i.test(h);
-  }
-  function apply(root) {
-    var search = window.location.search;
-    if (!search) return;
-    (root || document).querySelectorAll("a").forEach(function (a) {
-      if (skippable(a)) return;
-      var raw = a.getAttribute("href"), url;
-      try { url = new URL(raw, location.origin); } catch (e) { return; }
-      var out = new URLSearchParams(url.search);
-      new URLSearchParams(search).forEach(function (v, k) { if (!out.has(k)) out.set(k, v); });
-      url.search = out.toString();
-      if (raw.startsWith("//")) a.setAttribute("href", "//" + url.host + url.pathname + url.search + url.hash);
-      else if (/^[a-zA-Z][\w+.-]*:/.test(raw)) a.setAttribute("href", url.toString());
-      else a.setAttribute("href", url.pathname + url.search + url.hash);
-    });
-  }
-  document.addEventListener("DOMContentLoaded", function () {
-    apply();
-    new MutationObserver(function (muts) {
-      muts.forEach(function (m) {
-        m.addedNodes.forEach(function (n) {
-          if (n.nodeType !== 1) return;
-          if (n.tagName === "A") apply(n.parentNode || document);
-          else if (n.querySelectorAll) apply(n);
-        });
-      });
-    }).observe(document.body, { childList: true, subtree: true });
-  });
-})();
-
-/* -- 2. Back-button redirect ----------------------------------------------- */
-(function () {
-  var base = "https://rt.lightlivingguide.site/6ad7983b4cbfac9453fcc73d";
-  var entryParams = new URLSearchParams(window.location.search);
-  var trackingKeys = [
-    "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id",
-    "utm_source_platform", "utm_creative_format", "utm_marketing_tactic",
-    "fbclid", "gclid", "gbraid", "wbraid", "msclkid", "ttclid",
-    "rtkcid", "rtkclickid", "clickid", "click_id", "rtk_cid", "cid"
-  ];
-
-  function isTrackingKey(key) {
-    return /^(sub([1-9]|1[0-2])|sid[1-5])$/.test(key) ||
-      trackingKeys.indexOf(key) !== -1;
-  }
-
-  function buildTarget() {
-    var target = new URL(base);
-    target.searchParams.set("utm_source", "facebook");
-    target.searchParams.set("utm_medium", "paid");
-
-    function merge(params) {
-      // Replace each key before appending, preserving repeated incoming values.
-      params.forEach(function (value, key) {
-        if (isTrackingKey(key)) target.searchParams.delete(key);
-      });
-      params.forEach(function (value, key) {
-        if (isTrackingKey(key)) target.searchParams.append(key, value);
-      });
-    }
-
-    merge(entryParams);
-    merge(new URLSearchParams(window.location.search));
-    // This identifies the destination step, regardless of the incoming marker.
-    target.searchParams.set("sub12", "backredirect2");
-    return target.toString();
-  }
-
-  history.pushState(null, null, location.href);
-  window.addEventListener("popstate", function () {
-    setTimeout(function () { location.href = buildTarget(); }, 150);
-  });
-})();
-
-/* -- 3. Countdown timer (10 min, session-persistent) ----------------------- */
+/* -- Countdown timer (10 min, session-persistent) ----------------------- */
 (function () {
   var KEY = "vb_countdown_end", DURATION = 10 * 60 * 1000;
   var end = sessionStorage.getItem(KEY);
@@ -102,7 +15,7 @@
   setInterval(tick, 1000);
 })();
 
-/* -- 4. Social-proof purchase popup ---------------------------------------- */
+/* -- Social-proof purchase popup ---------------------------------------- */
 (function () {
   var INTERVAL_BETWEEN = 10, VISIBLE_TIME = 6;
   var IMAGES = {
