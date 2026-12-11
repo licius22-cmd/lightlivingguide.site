@@ -1,0 +1,141 @@
+/* ---------- Fontes (só latin, só os pesos usados) ---------- */
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../fonts/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(../fonts/poppins-700.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(../fonts/poppins-800.woff2) format("woff2")}
+@font-face{font-family:Roboto;font-weight:100 900;font-display:swap;src:url(../fonts/roboto.woff2) format("woff2")}
+
+/* ---------- Base ---------- */
+:root{--red:#dc2626;--dark-red:#8b0000;--gold:#ffca00}
+*,::before,::after{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.5 Poppins,sans-serif;color:#212529;background:#141414;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0 0 .5rem;font-weight:500;line-height:1.2}
+p{margin:0 0 1rem}
+img,svg{vertical-align:middle}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 .75rem}
+.center{text-align:center}
+.title{font-size:24px;font-weight:500;text-align:center;color:#fff}
+.title.red{color:var(--red)}
+.esconder{display:none}
+
+/* ---------- Topo + vídeo ---------- */
+header{background:#ff0101;color:#fff;font-size:24px;font-weight:500;text-align:center}
+.video{padding:1.5rem 0}
+.video .container{padding:0}
+.video h3{margin-bottom:1.5rem}
+vturb-smartplayer{display:block;margin:0 auto;width:100%;max-width:400px}
+.vturb-ph{position:relative;padding-top:178.148%;background:#000}
+.video h4{margin-top:1.5rem;font-size:1rem;font-weight:600;color:#fff}
+
+/* ---------- Kits ---------- */
+.kits .container{max-width:fit-content;padding:0;font-family:Roboto,sans-serif;line-height:normal}
+.kits p{margin:0}
+.steps{display:flex;align-items:center;justify-content:center}
+.steps span{padding:10px;border:3px solid var(--red);border-radius:5px;color:#fff}
+.steps span:first-child{background:var(--red)}
+.steps i{border-left:2px solid var(--red);width:2%;padding:10px 0;margin-left:24px}
+.kits h3{margin:1.5rem 0}
+.line{width:3px;height:20px;background:var(--red);margin:0 auto 1.5rem}
+.pack{display:block;width:360px;margin:16px auto;background:#fffcf6;border:1px solid #000;border-radius:18px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.pack:last-child{margin-top:20px}
+.kits .pack-tag{background:linear-gradient(#f44,#5c0000);color:#fff;text-align:center;margin-bottom:12px;font-size:28px;font-weight:700;text-transform:uppercase;border:2px solid var(--red);border-radius:18px 18px 0 0}
+.pack-body{display:flex;gap:12px}
+.pack-body>div{flex:1}
+.pack-l{text-align:center}
+.pack-l h4{font-size:1.5rem;font-weight:700;margin:0;color:#000}
+.pack-l p{font-size:.9rem;color:#7a7a7a}
+.pack-l img{width:100%;border-radius:4px}
+.pack-r{display:flex;flex-direction:column;text-align:center;gap:6px}
+.pack-r p{margin:2px 0;font-size:.8rem;font-weight:600;text-transform:uppercase;color:#7a7a7a}
+.pack-r img{width:160px;margin:15px auto}
+.ppb{display:flex;align-items:center;justify-content:center;gap:4px;color:#000}
+.ppb span{font-size:.8rem;font-weight:600;text-transform:uppercase}
+.ppb b{font-size:48px;font-weight:500;line-height:1.2}
+.pack-r .dk{color:#000}
+.pack-r .total{font-size:16px}
+.total s{color:red}
+.total b{color:#089b20;font-weight:900}
+.red-t{color:red}
+.pack-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:12px;font-size:21px;font-weight:700;color:#fff;background:linear-gradient(#f44,var(--dark-red));border-radius:4px;text-transform:uppercase}
+.pack-btn svg{width:25px;height:25px;fill:currentColor}
+/* card vermelho (melhor oferta) */
+.pack.best{background:radial-gradient(#f33,var(--dark-red));border-color:#231f20}
+.best .pack-tag{color:#fccd15}
+.best .pack-l h4,.best .pack-l p,.best .ppb,.best .pack-r p{color:#fff}
+.best .pack-r p{font-weight:800}
+.best .pack-r .hl{color:var(--gold)}
+.best .pack-r .total{font-weight:700}
+.best .total b{color:#09e62e;font-weight:800}
+.best .pack-btn{background:linear-gradient(#fccd15 50%,#f5c60d 0);color:var(--dark-red)}
+.kits.more{padding-top:3rem}
+.kits .dont{color:var(--red);text-align:center;margin-bottom:2.5rem}
+.every{font:500 24px Poppins,sans-serif;color:#fff;text-align:center}
+.option{color:#a6a6a6;text-align:center}
+
+/* ---------- Garantia ---------- */
+.sat1{padding:1rem 0;color:#fff;text-align:center}
+.btn-order{display:block;max-width:247px;margin:0 auto;padding:20px;border:1px solid var(--red);border-radius:50px;color:var(--red)}
+.sat1 h3{margin-top:1.5rem;font-size:24px}
+.sat2{position:relative;overflow:hidden;padding:3rem 0;color:#fff;text-align:center;background:radial-gradient(circle,var(--dark-red),#300000);border-block:1px solid rgba(255,255,255,.05)}
+.sat2::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.02),rgba(0,0,0,.2));pointer-events:none}
+.sat2 .container{position:relative;display:grid;gap:3rem;align-items:center}
+.sat2 img{width:220px;filter:drop-shadow(0 15px 35px rgba(0,0,0,.5));transition:transform .4s}
+.sat2 img:hover{transform:scale(1.05)}
+.sat2 h3{color:#fbbf24;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+.sat2 h2{font-size:38px;font-weight:800;letter-spacing:-.5px;margin-bottom:16px}
+.sat2 p{font-family:Roboto,sans-serif;line-height:1.75;max-width:580px;margin:0 auto;opacity:.9}
+
+/* ---------- FAQ (details nativo, sem JS) ---------- */
+.faq{padding:40px 0}
+.faq .container{max-width:1066px}
+.faq h2{margin-bottom:40px}
+.faq details{background:#fff;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq summary{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;cursor:pointer;list-style:none;font-size:19px;font-weight:600;color:var(--dark-red);text-transform:uppercase;letter-spacing:.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:20px;height:20px;flex-shrink:0;fill:#e45e5e}
+.faq .up,[open] .plus{display:none}
+[open] .up{display:inline}
+.faq details p{margin:0;padding:15px 20px;font:16px/normal Roboto,sans-serif;text-align:center;color:#000}
+[open] p{animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- Rótulo + ícones ---------- */
+.label{padding:3rem 0}
+.label h2{margin-bottom:1rem}
+.icons img{width:66%;margin:50px 0;background:#696969;border-radius:10px}
+
+/* ---------- Comentários estilo Facebook ---------- */
+.comments{padding:30px 0 50px}
+.comments .container{max-width:690px}
+.fb{background:#fff;border-radius:12px;padding:16px;font:14px Helvetica,Arial,sans-serif;color:#1c1e21}
+.fb>div{margin-bottom:1rem}
+.fb-c{display:flex;align-items:flex-start;gap:8px}
+.fb-c>img{width:48px;height:48px}
+.fb-r{margin:1rem 0 0 48px;padding-left:8px;border-left:1px dotted #d3d6db;display:flex;flex-direction:column;gap:4px}
+.fb-r img{width:36px;height:36px}
+.fb-c>div{flex:1}
+.fb-c b{display:block;color:#385898;font-weight:600;line-height:1.358}
+.fb-c p{margin:4px 0 6px;line-height:19.12px}
+.fb-m{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;color:#212529}
+.fb-m a{color:#4267b2;cursor:pointer}
+.fb-m a:hover{text-decoration:underline}
+.fb-m img{width:14px!important;height:14px!important;margin-top:-2px}
+.fb-m time{color:#90949c}
+
+/* ---------- Responsivo ---------- */
+@media (min-width:768px){
+  .pack{display:inline-block;vertical-align:top;margin:16px}
+  .sat2 .container{grid-template-columns:5fr 7fr}
+  .sat2 .txt{text-align:left}
+  .sat2 p{margin:0}
+}
+@media (max-width:768px){
+  .pack{width:auto}
+  .steps i{margin:0 14px 0 16px}
+  .faq{padding:30px 0}
+  .icons img{width:100%}
+}
+@media (min-width:1200px){.comments .container{padding:0}}
